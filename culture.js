@@ -21,7 +21,6 @@ function culture(c){
  ]
  return `<div class="ocb life">
  <div class="chief">${pic(c)}<div><div class="label">San Andreas · 1998</div><h2>Vivre à Los Santos</h2></div></div>
- <div class="themes">${themes.map((n,i)=>'<button data-theme="'+i+'">'+n+'</button>').join('')}</div>
  ${title(0)}
  <h3>Renaissance, une ville à deux vitesses</h3>
  <p>Le gouverneur de San Andreas, <strong>Nathaniel Crowe</strong>, mise sur la rénovation de Los Santos pour attirer des entreprises et créer des emplois. La question qui divise les habitants, c’est de savoir qui pourra encore se permettre d’y vivre.</p>
@@ -52,12 +51,4 @@ function culture(c){
  <a href="https://ucp.myroleplay.world/view/post/66/reglement-general-du-serveur#rg-art-2">Cohérence avec l’époque</a></div>
  </div>`
 }
-document.addEventListener('click',event=>{
- const button=event.target.closest('button[data-theme]')
- if(!button)return
- const target=document.getElementById('theme-'+button.dataset.theme)
- target.focus({preventScroll:true})
- target.scrollIntoView()
-})
-
 
