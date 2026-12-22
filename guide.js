@@ -143,10 +143,16 @@ function rejoindre(c){
  </div>`
 }
 function histoire(c){return `<div class="ocb history"><div class="chief">${pic(c)}<div><div class="label">1971 — 1998</div><h2>Les années qui ont façonné la DD</h2></div></div></div>${timeline(c[4])}`}
+const chapters=document.createElement('select')
+chapters.className='mobile-chapters'
+chapters.setAttribute('aria-label','Naviguer entre les chapitres')
+chapters.innerHTML=chapitres.map(([key],j)=>'<option value="'+key+'">'+num(j)+' · '+menuTitle(chapitres[j])+'</option>').join('')
+chapters.onchange=()=>location.hash=chapters.value
+$('header').append(chapters)
 function render(){
-let id=location.hash.slice(1)||'accueil',i=chapitres.findIndex(c=>c[0]===id),c=chapitres[i],next=chapitres[i+1]
-document.title=(c?c[1]+' — ':'')+'Detective Division · Guide OOC'
-page.innerHTML=!c?home():`<div class="wrap read"><aside><strong class="label">Chapitres</strong>${chapitres.map((_,j)=>link(j)).join('')}</aside><article><span class="label">Chapitre ${num(i)}</span><h1>${c[1]}</h1>${id==="culture"?culture(c):id==="histoire"?histoire(c):id==="rejoindre"?rejoindre(c):id==="philo"?philo(c):id==="bureau"?dossiers(c):id==="oss"?oss(c):id==="ocb"?ocb(c):id==="organisation"?organisation(c):`<figure>${pic(c)}<figcaption>${c[3]}</figcaption></figure>${body(c[4])}`}<div class="pager"><a href="#${i?chapitres[i-1][0]:"accueil"}">← ${i?chapitres[i-1][1]:"Accueil"}</a><a href="#${next?next[0]:'accueil'}">${next?next[1]:'Accueil'} →</a></div></article></div>`
+let id=location.hash.slice(1)||'accueil',i=chapitres.findIndex(c=>c[0]===id),c=chapitres[i]
+chapters.hidden=!c;chapters.value=id;document.title=(c?c[1]+' — ':'')+'Detective Division · Guide OOC'
+page.innerHTML=!c?home():`<div class="wrap read"><aside><strong class="label">Chapitres</strong>${chapitres.map((_,j)=>link(j)).join('')}</aside><article><span class="label">Chapitre ${num(i)}</span><h1>${c[1]}</h1>${id==="culture"?culture(c):id==="histoire"?histoire(c):id==="rejoindre"?rejoindre(c):id==="philo"?philo(c):id==="bureau"?dossiers(c):id==="oss"?oss(c):id==="ocb"?ocb(c):id==="organisation"?organisation(c):`<figure>${pic(c)}<figcaption>${c[3]}</figcaption></figure>${body(c[4])}`}</article></div>`
 document.querySelectorAll('nav a,aside a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
 scrollTo(0,0)
 }
