@@ -18,7 +18,7 @@ function organisation(c){
  const row=(name,status,info)=>'<tr><th scope="row">'+name+'</th><td><strong>'+status+'</strong>'+info+'</td></tr>'
  return `<div class="org">
  <div class="chief">${pic(c)}<div><div class="label">LSSD · Corps d’enquête</div><h2>Sgt. Gabriel Talamantes</h2>Direction de la Detective Division</div></div>
- <div class="branches"><a href="#ocb">OCB <span>↗</span><small>Organized Crime Bureau</small></a><a href="#oss">OSS <span>↗</span><small>Operation Safe Streets Bureau</small></a></div>
+ <div class="branches"><a href="#ocb"><b class="bureau-name">OCB<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></b><small>Organized Crime Bureau</small></a><a href="#oss"><b class="bureau-name">OSS<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></b><small>Operation Safe Streets Bureau</small></a></div>
  <p>Les deux bureaux interviennent dans tout le comté de Los Santos. Chaque membre rejoint un seul bureau, avec possibilité de mutation. Talamantes participe aux missions de terrain. Tous lui rendent directement compte, superviseurs compris.</p>
  <h2>Qui décide ?</h2>
  <dl class="decisions">

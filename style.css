@@ -177,3 +177,7 @@ html{scroll-padding-top:124px}
 .night .timeline li:not(:last-child)::before{background:#8c7953}
 @media(max-width:420px){.bar{gap:7px}.brand{gap:5px}.brand svg{width:35px}.brand span{font-size:clamp(15px,4.7vw,18px)}#theme{width:35px;height:35px}}
 aside a{padding-inline:12px}
+
+.branches .bureau-name{display:inline-block;position:relative;font:inherit;line-height:1.2}
+.bureau-name svg{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);width:15px;height:15px;color:#886820}
+.night .bureau-name svg{color:var(--gold)}
