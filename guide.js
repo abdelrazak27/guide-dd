@@ -164,3 +164,16 @@ render()
 
 
 
+
+const themeButton=$('#theme')
+function updateTheme(){
+ const night=document.documentElement.classList.contains('night')
+ themeButton.setAttribute('aria-pressed',String(night))
+ themeButton.title=night?'Passer au mode clair':'Passer au mode nuit'
+}
+themeButton.onclick=()=>{
+ const night=document.documentElement.classList.toggle('night')
+ updateTheme()
+ try{localStorage.setItem('dd-theme',night?'night':'light')}catch{}
+}
+updateTheme()
