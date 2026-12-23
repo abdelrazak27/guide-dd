@@ -13,7 +13,14 @@ nav{gap:32px;font-weight:600;font-size:15px}nav a[aria-current]{box-shadow:0 2px
 h1,h2,h3,p,figure{margin:0}h1,h2,h3{font:700 48px/1.08 Bahnschrift,"Arial Narrow",Arial,sans-serif;letter-spacing:-.025em;overflow-wrap:anywhere}
 .hero h1{font-family:Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em;font-size:clamp(70px,7.7vw,119px);line-height:.98;margin:26px 0}
 .hero p{font-size:18px;max-width:430px;color:#f0eee3}
-.cta{display:inline-flex;gap:32px;align-items:center;background:var(--gold);color:#15281f;font-weight:650;padding:13px 22px;margin-top:30px;border-radius:3px}.cta:hover{background:#ffdf9e;color:#13291f}
+.hero .cta{display:inline-flex;align-items:center;gap:22px;padding:0 18px 0 22px;min-height:54px;margin-top:30px;border-radius:6px;color:#14281f;background:var(--gold);font-weight:700;box-shadow:0 3px 10px #07191130;transition:background .18s,transform .18s,box-shadow .18s}
+.cta span{display:flex;border-left:1px solid #14281f40;padding-left:16px}
+.cta svg{transition:transform .18s ease-out}
+.hero .cta:is(:hover,:focus-visible){background:#ffe0a2;color:#10271d;transform:translateY(-2px);box-shadow:0 6px 16px #07191155}
+.hero .cta:is(:hover,:focus-visible) svg{transform:translateX(4px)}
+.hero .cta:focus-visible{outline:2px solid ivory;outline-offset:4px}
+.hero .cta:active{transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){.hero .cta,.hero .cta svg{transition:none;transform:none!important}}
 #sommaire{scroll-margin:80px;padding-block:46px 72px}
 .heading,.pager,footer div,form{justify-content:space-between;gap:16px}
 .heading{margin-bottom:25px}.heading h2{font-size:42px}
@@ -159,12 +166,12 @@ html{scroll-padding-top:124px}
 .sun,.night .moon{display:none}.night .sun{display:block}
 .night{color-scheme:dark;--paper:#1c2928;--ink:#e7e6da;--line:#425350;--gold:#e4c384;--panel:#283937}
 .night header{border-color:var(--line)}
-.night :is(.label,figcaption,.timeline .date,.branches span,.decisions dt,.org td strong,.songs td:first-child,#theme,a:hover,button:hover){color:var(--gold)}
+.night :is(.label,figcaption,.timeline .date,.branches span,.decisions dt,.org td strong,.songs td:first-child,#theme,a:not(.cta):hover,button:hover){color:var(--gold)}
 .night :is(aside a[aria-current],blockquote,.branches a,.org tbody th,.ocb .case,.songs tbody tr:nth-child(even),.mobile-chapters){background:var(--panel);border-color:#88754f}
 .night .branches a:hover,.night .org thead,.night .songs th,.night .life h2[id] span,.night .ranks li:before{background:#344a43;color:#f0d39a}
 .night .chief{color:#faf5e8}
 .night .life .period{color:#c3ccc4}
-.night .cta:hover{color:#15281f}
+
 .night .hero{box-shadow:inset 0 0 0 100vmax #10201c29}
 .night article img{filter:brightness(.81)}
 .night .timeline li:not(:last-child)::before{background:#8c7953}

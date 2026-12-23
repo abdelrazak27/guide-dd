@@ -3,7 +3,7 @@ const num=i=>String(i+1).padStart(2,'0')
 const menuTitle=([id,title])=>({philo:"Philosophie OOC",rejoindre:"Rejoindre"}[id]||title)
 const link=i=>'<a href="#'+chapitres[i][0]+'"><span class="label">'+num(i)+'</span>'+menuTitle(chapitres[i])+'</a>'
 const pic=c=>'<img src="images/'+c[0]+'.jpg" alt="'+c[3]+'">'
-const home=()=>`<section class="hero"><div class="wrap"><div class="label">Los Santos County · 1998</div><h1>Detective<br>Division</h1><p>Découvrez les deux bureaux de la division, leurs missions et leur façon de travailler ensemble.</p><a class="cta" href="#histoire">Commencer la lecture <span>→</span></a></div></section>`
+const home=()=>`<section class="hero"><div class="wrap"><div class="label">Los Santos County · 1998</div><h1>Detective<br>Division</h1><p>Découvrez les deux bureaux de la division, leurs missions et leur façon de travailler ensemble.</p><a class="cta" href="#histoire">Commencer la lecture <span aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></a></div></section>`
 function body(s){return s.split('\n').map(l=>{let tag=l.startsWith('# ')?'h2':l.startsWith('> ')?'blockquote':'p';return '<'+tag+'>'+l.replace(/^[#>] /,'').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')+'</'+tag+'>'}).join('')}
 function timeline(s){
  const events=s.split(/^# /m).filter(Boolean).map(block=>{
